@@ -1,0 +1,172 @@
+{
+ "pick": {
+  "temperature": 1.0,
+  "best_iteration": 136,
+  "model_test": {
+   "all": {
+    "n": 15779.0,
+    "top1": 0.2089,
+    "top5": 0.5604,
+    "top10": 0.7462,
+    "logloss": 2.9097
+   },
+   "ban": {
+    "n": 7889.0,
+    "top1": 0.198,
+    "top5": 0.565,
+    "top10": 0.7609,
+    "logloss": 2.8683
+   },
+   "pick": {
+    "n": 7890.0,
+    "top1": 0.2199,
+    "top5": 0.5559,
+    "top10": 0.7314,
+    "logloss": 2.9511
+   }
+  },
+  "popularity_test": {
+   "all": {
+    "n": 15779.0,
+    "top1": 0.101,
+    "top5": 0.3314,
+    "top10": 0.5102,
+    "logloss": 3.8482
+   },
+   "ban": {
+    "n": 7889.0,
+    "top1": 0.1252,
+    "top5": 0.4135,
+    "top10": 0.6044,
+    "logloss": 3.7326
+   },
+   "pick": {
+    "n": 7890.0,
+    "top1": 0.0768,
+    "top5": 0.2493,
+    "top10": 0.4161,
+    "logloss": 3.9637
+   }
+  },
+  "model_worlds2026": {
+   "all": {
+    "n": 1520.0,
+    "top1": 0.227,
+    "top5": 0.5651,
+    "top10": 0.7303,
+    "logloss": 2.9277
+   },
+   "ban": {
+    "n": 760.0,
+    "top1": 0.2158,
+    "top5": 0.5395,
+    "top10": 0.7224,
+    "logloss": 2.9781
+   },
+   "pick": {
+    "n": 760.0,
+    "top1": 0.2382,
+    "top5": 0.5908,
+    "top10": 0.7382,
+    "logloss": 2.8774
+   }
+  },
+  "popularity_worlds2026": {
+   "all": {
+    "n": 1520.0,
+    "top1": 0.0921,
+    "top5": 0.3125,
+    "top10": 0.4789,
+    "logloss": 3.9103
+   },
+   "ban": {
+    "n": 760.0,
+    "top1": 0.1329,
+    "top5": 0.3855,
+    "top10": 0.5605,
+    "logloss": 3.8014
+   },
+   "pick": {
+    "n": 760.0,
+    "top1": 0.0513,
+    "top5": 0.2395,
+    "top10": 0.3974,
+    "logloss": 4.0191
+   }
+  }
+ },
+ "pick_importance": {
+  "g_pick": 0.3608,
+  "g_ban": 0.201,
+  "synergy": 0.0818,
+  "step": 0.061,
+  "opp_banned_against": 0.0414,
+  "opp_fit": 0.0395,
+  "own_fit": 0.0316,
+  "g_pick_long": 0.0274,
+  "is_ban": 0.025,
+  "team_ban": 0.0183,
+  "opp_pick": 0.0151,
+  "game_in_series": 0.0127,
+  "own_share": 0.0124,
+  "opp_share": 0.0117,
+  "flex": 0.0116,
+  "g_win": 0.0089,
+  "opp_prof": 0.0084,
+  "team_pick": 0.0074,
+  "own_prof": 0.0051,
+  "team_banned_against": 0.0048,
+  "n_own": 0.0045,
+  "lane_vs_opp": 0.0043,
+  "n_opp": 0.0021,
+  "own_prof_any": 0.0015,
+  "is_first": 0.0013,
+  "counter_vs_own": 0.0002,
+  "counter_vs_opp": 0.0002,
+  "used_in_series": 0.0
+ },
+ "value": {
+  "elo_only": {
+   "n_test": 789,
+   "logloss": 0.6399203756344829,
+   "acc": 0.6362484157160964,
+   "coef": {
+    "elo": 0.784,
+    "first_blue": -0.089
+   }
+  },
+  "draft_only": {
+   "n_test": 789,
+   "logloss": 0.6556112781795297,
+   "acc": 0.6070975918884665,
+   "coef": {
+    "prof": 0.737,
+    "share": -0.439,
+    "fit": -0.06,
+    "champ_wr": 0.161,
+    "synergy": 0.053,
+    "team_comfort": -0.137,
+    "lane": 0.002,
+    "counter": 0.048,
+    "first_blue": 0.114
+   }
+  },
+  "draft+elo": {
+   "n_test": 789,
+   "logloss": 0.6383522269512604,
+   "acc": 0.6210392902408112,
+   "coef": {
+    "prof": 0.26,
+    "share": -0.051,
+    "fit": -0.01,
+    "champ_wr": 0.189,
+    "synergy": 0.034,
+    "team_comfort": -0.138,
+    "lane": -0.005,
+    "counter": 0.034,
+    "elo": 0.688,
+    "first_blue": -0.068
+   }
+  }
+ }
+}

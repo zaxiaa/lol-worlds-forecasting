@@ -1,0 +1,17 @@
+data/
+*.csv.gz
+*.parquet
+__pycache__/
+.venv/
+.tournament_cache/
+.rolling_cache/
+.tmp-cache/
+.tmp-test/
+.riot_api_key
+# OddsPapi: the key, and raw odds (terms forbid redistribution; data/ is ignored too)
+.odds_api_key
+data/odds/
+dist/
+
+# Hugging Face access token (never commit)
+.hf_token

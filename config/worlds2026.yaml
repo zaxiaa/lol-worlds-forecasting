@@ -1,0 +1,39 @@
+# Worlds 2026 main event. Names must match ChainCC `team_name`.
+league: WLDs
+main_event_start: "2026-10-23"
+# series from this date on are knockout results, not Swiss
+knockout_start: "2026-11-03"
+# RegionElo tournament uncertainty multiplier; calibrated in reports/tournament_scale.md.
+tournament_scale: 1.0
+
+teams:
+  - {name: Gen.G, region: LCK}
+  - {name: Hanwha Life Esports, region: LCK}
+  - {name: Dplus Kia, region: LCK}
+  - {name: T1, region: LCK}
+  - {name: Bilibili Gaming, region: LPL}
+  - {name: Top Esports, region: LPL}
+  - {name: Invictus Gaming, region: LPL}
+  - {name: Anyone's Legend, region: LPL}
+  - {name: G2 Esports, region: LEC}
+  - {name: Movistar KOI, region: LEC}
+  - {name: Karmine Corp, region: LEC}
+  - {name: Team Liquid, region: LCS}
+  - {name: LYON, region: LCS}
+  - {name: CTBC Flying Oyster, region: LCP}
+  - {name: Team Secret Whales, region: LCP}
+  - {name: LØS, region: CBLOL}
+
+# Pairings announced but not yet played (results are read from the data).
+# The Swiss stage is complete (33 series, 8 qualified / 8 eliminated).
+pending_pairings: []
+
+# Quarterfinals in bracket order (QF1 and QF2 winners meet in SF1; QF3 and QF4 in SF2),
+# from the lolesports schedule, Nov 3-6 22:00 UTC. Consistent with the format: the 3-0
+# teams (Gen.G, Dplus Kia) face 3-2 teams in opposite halves, the third 3-2 team (KC)
+# faces a 3-1 team (T1), and the other two 3-1 teams meet (TES-IG).
+knockout_draw:
+  - [Top Esports, Invictus Gaming]    # QF1  Nov 3
+  - [Gen.G, LYON]                     # QF2  Nov 4
+  - [Dplus Kia, Bilibili Gaming]      # QF3  Nov 5
+  - [T1, Karmine Corp]                # QF4  Nov 6

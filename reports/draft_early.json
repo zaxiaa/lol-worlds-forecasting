@@ -1,0 +1,883 @@
+{
+  "schema_version": 1,
+  "snapshot": "2026-10-29",
+  "seed": 20261030,
+  "bootstrap": 2000,
+  "command": ".venv/Scripts/python -m lolworlds.cli draft-early --snapshot 2026-10-29 --bootstrap 2000 --seed 20261030",
+  "splits": {
+    "early_train_from": "2025-01-01",
+    "early_valid_from": "2026-05-01",
+    "test_from": "2026-08-01",
+    "ingame_valid_from": "2026-06-01"
+  },
+  "early": {
+    "rows": {
+      "train": 4049,
+      "valid": 892,
+      "test": 781
+    },
+    "excluded_missing": 0,
+    "regression": {
+      "gold10": {
+        "ratings": {
+          "n": 781,
+          "r2": 0.04355975241361876,
+          "mae": 960.7116424300278,
+          "alpha": 1.0,
+          "tuning": [
+            {
+              "alpha": 1.0,
+              "validation_mse": 1617535.3423120463
+            },
+            {
+              "alpha": 10.0,
+              "validation_mse": 1617616.6763184108
+            },
+            {
+              "alpha": 100.0,
+              "validation_mse": 1618445.9525743595
+            },
+            {
+              "alpha": 1000.0,
+              "validation_mse": 1627453.2889317179
+            },
+            {
+              "alpha": 10000.0,
+              "validation_mse": 1678829.1471587792
+            }
+          ],
+          "validation": {
+            "n": 892,
+            "r2": 0.06120715139608501,
+            "mae": 1013.8925065646479
+          }
+        },
+        "draft": {
+          "n": 781,
+          "r2": 0.04267226785997813,
+          "mae": 958.8225119190932,
+          "alpha": 1.0,
+          "tuning": [
+            {
+              "alpha": 1.0,
+              "validation_mse": 1593734.9338852696
+            },
+            {
+              "alpha": 10.0,
+              "validation_mse": 1593856.6797606347
+            },
+            {
+              "alpha": 100.0,
+              "validation_mse": 1595064.9276821201
+            },
+            {
+              "alpha": 1000.0,
+              "validation_mse": 1606389.7334617563
+            },
+            {
+              "alpha": 10000.0,
+              "validation_mse": 1665541.9883674288
+            }
+          ],
+          "validation": {
+            "n": 892,
+            "r2": 0.075020545539902,
+            "mae": 1005.1186996722305
+          },
+          "stage2_oof": [
+            {
+              "train_max": "2025-06-30T03:37:39",
+              "predict_min": "2025-07-02T00:13:11",
+              "n_fit": 1812,
+              "n_predict": 957
+            },
+            {
+              "train_max": "2025-09-28T17:10:18",
+              "predict_min": "2025-10-14T08:20:58",
+              "n_fit": 2769,
+              "n_predict": 84
+            },
+            {
+              "train_max": "2025-11-09T11:31:30",
+              "predict_min": "2026-01-14T08:13:43",
+              "n_fit": 2853,
+              "n_predict": 746
+            },
+            {
+              "train_max": "2026-03-30T19:23:52",
+              "predict_min": "2026-04-01T08:11:43",
+              "n_fit": 3599,
+              "n_predict": 450
+            }
+          ]
+        },
+        "improvement": {
+          "r2": {
+            "gain": -0.0008874845536408782,
+            "ci95": [
+              -0.01031040780654297,
+              0.008437567160855022
+            ],
+            "clusters": 288,
+            "resamples": 2000,
+            "metric": "r2"
+          },
+          "mae": {
+            "gain": 1.8891305109345904,
+            "ci95": [
+              -3.7941027815061967,
+              7.462459592150111
+            ],
+            "clusters": 288,
+            "resamples": 2000,
+            "metric": "mae"
+          }
+        }
+      },
+      "gold15": {
+        "ratings": {
+          "n": 781,
+          "r2": 0.0795263535363443,
+          "mae": 1789.436742777626,
+          "alpha": 1.0,
+          "tuning": [
+            {
+              "alpha": 1.0,
+              "validation_mse": 5648548.438344999
+            },
+            {
+              "alpha": 10.0,
+              "validation_mse": 5648940.147021698
+            },
+            {
+              "alpha": 100.0,
+              "validation_mse": 5652968.747129932
+            },
+            {
+              "alpha": 1000.0,
+              "validation_mse": 5698900.859530482
+            },
+            {
+              "alpha": 10000.0,
+              "validation_mse": 5976833.954256876
+            }
+          ],
+          "validation": {
+            "n": 892,
+            "r2": 0.09152940189808245,
+            "mae": 1883.8809056955893
+          }
+        },
+        "draft": {
+          "n": 781,
+          "r2": 0.07874780229208256,
+          "mae": 1787.4797136226455,
+          "alpha": 1.0,
+          "tuning": [
+            {
+              "alpha": 1.0,
+              "validation_mse": 5581912.77047199
+            },
+            {
+              "alpha": 10.0,
+              "validation_mse": 5582423.289860883
+            },
+            {
+              "alpha": 100.0,
+              "validation_mse": 5587578.00882199
+            },
+            {
+              "alpha": 1000.0,
+              "validation_mse": 5640105.38511554
+            },
+            {
+              "alpha": 10000.0,
+              "validation_mse": 5935811.012919665
+            }
+          ],
+          "validation": {
+            "n": 892,
+            "r2": 0.10224658804037756,
+            "mae": 1875.5991360993614
+          },
+          "stage2_oof": [
+            {
+              "train_max": "2025-06-30T03:37:39",
+              "predict_min": "2025-07-02T00:13:11",
+              "n_fit": 1812,
+              "n_predict": 957
+            },
+            {
+              "train_max": "2025-09-28T17:10:18",
+              "predict_min": "2025-10-14T08:20:58",
+              "n_fit": 2769,
+              "n_predict": 84
+            },
+            {
+              "train_max": "2025-11-09T11:31:30",
+              "predict_min": "2026-01-14T08:13:43",
+              "n_fit": 2853,
+              "n_predict": 746
+            },
+            {
+              "train_max": "2026-03-30T19:23:52",
+              "predict_min": "2026-04-01T08:11:43",
+              "n_fit": 3599,
+              "n_predict": 450
+            }
+          ]
+        },
+        "improvement": {
+          "r2": {
+            "gain": -0.0007785512442615891,
+            "ci95": [
+              -0.010343082053091339,
+              0.00838400255319993
+            ],
+            "clusters": 288,
+            "resamples": 2000,
+            "metric": "r2"
+          },
+          "mae": {
+            "gain": 1.9570291549806367,
+            "ci95": [
+              -8.813143221730812,
+              12.921331533920569
+            ],
+            "clusters": 288,
+            "resamples": 2000,
+            "metric": "mae"
+          }
+        }
+      }
+    },
+    "two_stage": {
+      "ratings": {
+        "n": 781,
+        "logloss": 0.6381352364022994,
+        "brier": 0.22428555148046492,
+        "acc": 0.6376440460947503,
+        "auc": 0.663943110966217,
+        "tuning": [
+          {
+            "C": 0.01,
+            "validation_logloss": 0.6308672117496561
+          },
+          {
+            "C": 0.1,
+            "validation_logloss": 0.6304272278613455
+          },
+          {
+            "C": 1.0,
+            "validation_logloss": 0.6306463610047404
+          },
+          {
+            "C": 10.0,
+            "validation_logloss": 0.6306726021231495
+          }
+        ]
+      },
+      "n_stage2_train": 2237,
+      "candidates": {
+        "gold10": {
+          "n": 781,
+          "logloss": 0.6372849369415601,
+          "brier": 0.22388559865080138,
+          "acc": 0.617157490396927,
+          "auc": 0.6623605960579758,
+          "tuning": [
+            {
+              "C": 0.01,
+              "validation_logloss": 0.6285035251123349
+            },
+            {
+              "C": 0.1,
+              "validation_logloss": 0.6330880827641145
+            },
+            {
+              "C": 1.0,
+              "validation_logloss": 0.6344544749319126
+            },
+            {
+              "C": 10.0,
+              "validation_logloss": 0.6346301998130937
+            }
+          ],
+          "validation_logloss": 0.6285035251123349,
+          "improvement": {
+            "gain": 0.0008502994607393182,
+            "ci95": [
+              -0.006467175648351326,
+              0.00822869440608302
+            ],
+            "clusters": 288,
+            "resamples": 2000,
+            "metric": "logloss"
+          }
+        },
+        "gold15": {
+          "n": 781,
+          "logloss": 0.6357268111057923,
+          "brier": 0.2234252672335234,
+          "acc": 0.6248399487836107,
+          "auc": 0.662822445902441,
+          "tuning": [
+            {
+              "C": 0.01,
+              "validation_logloss": 0.625447484791926
+            },
+            {
+              "C": 0.1,
+              "validation_logloss": 0.6284387051355215
+            },
+            {
+              "C": 1.0,
+              "validation_logloss": 0.6297276632568585
+            },
+            {
+              "C": 10.0,
+              "validation_logloss": 0.6299240600961162
+            }
+          ],
+          "validation_logloss": 0.625447484791926,
+          "improvement": {
+            "gain": 0.0024084252965070998,
+            "ci95": [
+              -0.00331197579852281,
+              0.008061278614909205
+            ],
+            "clusters": 288,
+            "resamples": 2000,
+            "metric": "logloss"
+          }
+        },
+        "both": {
+          "n": 781,
+          "logloss": 0.6388043773460924,
+          "brier": 0.22455373228743905,
+          "acc": 0.617157490396927,
+          "auc": 0.6622315497779047,
+          "tuning": [
+            {
+              "C": 0.01,
+              "validation_logloss": 0.6285704304790518
+            },
+            {
+              "C": 0.1,
+              "validation_logloss": 0.6320120023670793
+            },
+            {
+              "C": 1.0,
+              "validation_logloss": 0.6327683563188761
+            },
+            {
+              "C": 10.0,
+              "validation_logloss": 0.6328596238573447
+            }
+          ],
+          "validation_logloss": 0.6285704304790518,
+          "improvement": {
+            "gain": -0.0006691409437929784,
+            "ci95": [
+              -0.009466357733643507,
+              0.008054362797763455
+            ],
+            "clusters": 288,
+            "resamples": 2000,
+            "metric": "logloss"
+          }
+        }
+      },
+      "selected": "gold15",
+      "improvement": {
+        "gain": 0.0024084252965070998,
+        "ci95": [
+          -0.00331197579852281,
+          0.008061278614909205
+        ],
+        "clusters": 288,
+        "resamples": 2000,
+        "metric": "logloss"
+      },
+      "eligible_for_option": false
+    },
+    "feature_columns": [
+      "prof",
+      "share",
+      "fit",
+      "champ_wr",
+      "synergy",
+      "team_comfort",
+      "lane",
+      "counter",
+      "elo",
+      "first_blue"
+    ],
+    "rating_columns": [
+      "elo",
+      "first_blue"
+    ]
+  },
+  "scaling": {
+    "variant": "pro",
+    "rows": {
+      "train": 26935,
+      "valid": 5750,
+      "test": 12852
+    },
+    "games": {
+      "train": 840,
+      "valid": 181,
+      "test": 405
+    },
+    "excluded_frames": 0,
+    "excluded_games": 0,
+    "baseline": {
+      "n": 12852,
+      "logloss": 0.49913186509773483,
+      "brier": 0.16871506315034526,
+      "acc": 0.7367724867724867,
+      "auc": 0.8243022090524192
+    },
+    "candidate": {
+      "n": 12852,
+      "logloss": 0.4949261252328292,
+      "brier": 0.16689515782643152,
+      "acc": 0.7389511360099595,
+      "auc": 0.8288071520161494
+    },
+    "baseline_C": 0.03,
+    "candidate_C": 0.03,
+    "baseline_tuning": [
+      {
+        "C": 0.001,
+        "validation_logloss": 0.4977198431660899,
+        "iterations": 14,
+        "gold_bound_refit": true,
+        "unconstrained_gold": [
+          0.014104089867241322,
+          0.10080764141162597,
+          0.13192376984358142,
+          0.15872126127056133,
+          0.17283450303428496,
+          0.15546644176713711,
+          0.17100958695150553,
+          0.09712926432571073,
+          -0.000306450508149981
+        ]
+      },
+      {
+        "C": 0.003,
+        "validation_logloss": 0.4865763432426344,
+        "iterations": 19,
+        "gold_bound_refit": true,
+        "unconstrained_gold": [
+          0.026193800736477663,
+          0.1531724670859467,
+          0.1686480045347868,
+          0.2158984424223737,
+          0.2369317298219261,
+          0.18871398493855437,
+          0.21812609005735004,
+          0.12212530082496185,
+          -0.003251349277511916
+        ]
+      },
+      {
+        "C": 0.01,
+        "validation_logloss": 0.4775191984604894,
+        "iterations": 27,
+        "gold_bound_refit": true,
+        "unconstrained_gold": [
+          0.040270724043089116,
+          0.23688709941244404,
+          0.2145516358690489,
+          0.29196975800477926,
+          0.31388502222680015,
+          0.21400061933912845,
+          0.2617791771228435,
+          0.16217783981239128,
+          -0.0030707879673075623
+        ]
+      },
+      {
+        "C": 0.03,
+        "validation_logloss": 0.47634626662697466,
+        "iterations": 38,
+        "gold_bound_refit": true,
+        "unconstrained_gold": [
+          0.034648184487070334,
+          0.35817947233426123,
+          0.2463974439801897,
+          0.3557787341216297,
+          0.36673628930139923,
+          0.22996416269731992,
+          0.28066045225429015,
+          0.1971367695089089,
+          -0.0008077724256141855
+        ]
+      },
+      {
+        "C": 0.1,
+        "validation_logloss": 0.47882481907593366,
+        "iterations": 56,
+        "gold_bound_refit": true,
+        "unconstrained_gold": [
+          -0.07114925949330023,
+          0.5484128387198117,
+          0.2511926310569766,
+          0.39366567215172826,
+          0.38579134529621484,
+          0.2407086457365091,
+          0.28659462698241633,
+          0.22791776246420564,
+          0.004160439460157147
+        ]
+      },
+      {
+        "C": 0.3,
+        "validation_logloss": 0.4807065756409374,
+        "iterations": 81,
+        "gold_bound_refit": true,
+        "unconstrained_gold": [
+          -0.4181820882045664,
+          0.6573635895876436,
+          0.25370578892754897,
+          0.40978242782339575,
+          0.4014649413728003,
+          0.24228177607148937,
+          0.2860994686089573,
+          0.24357806029050183,
+          0.004002840885178469
+        ]
+      },
+      {
+        "C": 1.0,
+        "validation_logloss": 0.4817836996343611,
+        "iterations": 107,
+        "gold_bound_refit": true,
+        "unconstrained_gold": [
+          -0.845346134240839,
+          0.7809643835938149,
+          0.2514748750630472,
+          0.41932134560862133,
+          0.3977809403293647,
+          0.24448229564182247,
+          0.2859778769458838,
+          0.2611560698963071,
+          -0.03950949130533444
+        ]
+      }
+    ],
+    "candidate_tuning": [
+      {
+        "C": 0.001,
+        "validation_logloss": 0.4986216032877438,
+        "iterations": 14,
+        "gold_bound_refit": true,
+        "unconstrained_gold": [
+          0.01372397877383634,
+          0.0990008305263188,
+          0.12951543905256158,
+          0.1552191804193082,
+          0.16916899298302673,
+          0.1514304590742162,
+          0.16881266524476507,
+          0.09462749019847978,
+          -0.00080439514585732
+        ]
+      },
+      {
+        "C": 0.003,
+        "validation_logloss": 0.48870290788157755,
+        "iterations": 19,
+        "gold_bound_refit": true,
+        "unconstrained_gold": [
+          0.024585454203007135,
+          0.1458298012400753,
+          0.15821797384257655,
+          0.20465596786116672,
+          0.2274638874286907,
+          0.1786443951386792,
+          0.21411486036919614,
+          0.11688295379222019,
+          -0.005287381323965311
+        ]
+      },
+      {
+        "C": 0.01,
+        "validation_logloss": 0.48082325447075236,
+        "iterations": 30,
+        "gold_bound_refit": true,
+        "unconstrained_gold": [
+          0.03471724403386809,
+          0.21175888275847599,
+          0.18550218010463232,
+          0.27147558037221614,
+          0.29804221769545725,
+          0.19822943972267398,
+          0.25734442377765315,
+          0.15235313929653868,
+          -0.009068262161311676
+        ]
+      },
+      {
+        "C": 0.03,
+        "validation_logloss": 0.4800112029410117,
+        "iterations": 39,
+        "gold_bound_refit": true,
+        "unconstrained_gold": [
+          0.02398945045786135,
+          0.30123190875128186,
+          0.19571465400610613,
+          0.327408760171295,
+          0.34667973532994045,
+          0.20781264344361147,
+          0.27633439569040313,
+          0.18845889133305263,
+          -0.00882568836682236
+        ]
+      },
+      {
+        "C": 0.1,
+        "validation_logloss": 0.4825695731998505,
+        "iterations": 55,
+        "gold_bound_refit": true,
+        "unconstrained_gold": [
+          -0.08349508770521455,
+          0.4258835683445018,
+          0.194623979992516,
+          0.3647294314915831,
+          0.36427156565594476,
+          0.21954511199452156,
+          0.2835221405257314,
+          0.21496803227901257,
+          -0.002215860026756501
+        ]
+      },
+      {
+        "C": 0.3,
+        "validation_logloss": 0.484458005951746,
+        "iterations": 87,
+        "gold_bound_refit": true,
+        "unconstrained_gold": [
+          -0.4572531077494569,
+          0.5291270738395074,
+          0.19029539711085186,
+          0.3762126574300831,
+          0.3745917868284017,
+          0.22122788314376413,
+          0.28377911570032816,
+          0.23302378638528376,
+          -0.005499994890806008
+        ]
+      },
+      {
+        "C": 1.0,
+        "validation_logloss": 0.48553105694212995,
+        "iterations": 97,
+        "gold_bound_refit": true,
+        "unconstrained_gold": [
+          -0.9311174534430114,
+          0.630878585993215,
+          0.18901052658832995,
+          0.39133306723778377,
+          0.3768247945661922,
+          0.22553792378839183,
+          0.2787458684128686,
+          0.24983711388811886,
+          -0.032439695474890576
+        ]
+      }
+    ],
+    "improvement": {
+      "gain": 0.004205739864905661,
+      "ci95": [
+        -0.003665507827779372,
+        0.012823711968297225
+      ],
+      "clusters": 405,
+      "resamples": 2000,
+      "metric": "logloss"
+    },
+    "by_minute": {
+      "(0, 5]": {
+        "frames": 2023,
+        "games": 405,
+        "baseline_logloss": 0.641218428221278,
+        "candidate_logloss": 0.6338563455056528,
+        "improvement": {
+          "gain": 0.007362082715624971,
+          "ci95": [
+            -0.0020455986809676135,
+            0.017170965452156888
+          ],
+          "clusters": 405,
+          "resamples": 2000,
+          "metric": "logloss"
+        }
+      },
+      "(5, 10]": {
+        "frames": 2010,
+        "games": 403,
+        "baseline_logloss": 0.618056087979931,
+        "candidate_logloss": 0.6122135302482216,
+        "improvement": {
+          "gain": 0.005842557731709387,
+          "ci95": [
+            -0.003589039425665702,
+            0.01589656188272641
+          ],
+          "clusters": 403,
+          "resamples": 2000,
+          "metric": "logloss"
+        }
+      },
+      "(10, 15]": {
+        "frames": 2001,
+        "games": 401,
+        "baseline_logloss": 0.5610899253830539,
+        "candidate_logloss": 0.5571312019056747,
+        "improvement": {
+          "gain": 0.003958723477379102,
+          "ci95": [
+            -0.005284643380197952,
+            0.012886527837831271
+          ],
+          "clusters": 401,
+          "resamples": 2000,
+          "metric": "logloss"
+        }
+      },
+      "(15, 20]": {
+        "frames": 1952,
+        "games": 396,
+        "baseline_logloss": 0.4865455004319148,
+        "candidate_logloss": 0.4827561202139821,
+        "improvement": {
+          "gain": 0.00378938021793273,
+          "ci95": [
+            -0.004386472152166146,
+            0.01158443633744392
+          ],
+          "clusters": 396,
+          "resamples": 2000,
+          "metric": "logloss"
+        }
+      },
+      "(20, 25]": {
+        "frames": 1907,
+        "games": 386,
+        "baseline_logloss": 0.4072849577215454,
+        "candidate_logloss": 0.4057887770700318,
+        "improvement": {
+          "gain": 0.0014961806515134688,
+          "ci95": [
+            -0.0059716277679681745,
+            0.009392338445029734
+          ],
+          "clusters": 386,
+          "resamples": 2000,
+          "metric": "logloss"
+        }
+      },
+      "(25, 30]": {
+        "frames": 1560,
+        "games": 355,
+        "baseline_logloss": 0.34590235796308,
+        "candidate_logloss": 0.3439730661764352,
+        "improvement": {
+          "gain": 0.0019292917866447982,
+          "ci95": [
+            -0.0064494268001526744,
+            0.010312659651185888
+          ],
+          "clusters": 355,
+          "resamples": 2000,
+          "metric": "logloss"
+        }
+      },
+      "(30, 35]": {
+        "frames": 903,
+        "games": 241,
+        "baseline_logloss": 0.32364857298647565,
+        "candidate_logloss": 0.31631842059545967,
+        "improvement": {
+          "gain": 0.007330152391016056,
+          "ci95": [
+            -0.0019325527563340353,
+            0.018445404617494672
+          ],
+          "clusters": 241,
+          "resamples": 2000,
+          "metric": "logloss"
+        }
+      },
+      "(35, 40]": {
+        "frames": 377,
+        "games": 105,
+        "baseline_logloss": 0.40689814755973863,
+        "candidate_logloss": 0.40425212727313525,
+        "improvement": {
+          "gain": 0.0026460202866033537,
+          "ci95": [
+            -0.013102493689157682,
+            0.01825339540287981
+          ],
+          "clusters": 105,
+          "resamples": 2000,
+          "metric": "logloss"
+        }
+      },
+      "(40, 45]": {
+        "frames": 102,
+        "games": 38,
+        "baseline_logloss": 0.3351270643624274,
+        "candidate_logloss": 0.34624036218642273,
+        "improvement": {
+          "gain": -0.01111329782399549,
+          "ci95": [
+            -0.033575112148082675,
+            0.01038008915279055
+          ],
+          "clusters": 38,
+          "resamples": 2000,
+          "metric": "logloss"
+        }
+      },
+      "(45, 50]": {
+        "frames": 17,
+        "games": 6,
+        "baseline_logloss": 0.3970023041779384,
+        "candidate_logloss": 0.4116596020020204,
+        "improvement": {
+          "gain": -0.014657297824081983,
+          "ci95": [
+            -0.04226080093631553,
+            0.0006795944954331512
+          ],
+          "clusters": 6,
+          "resamples": 2000,
+          "metric": "logloss"
+        }
+      }
+    },
+    "eligible_for_option": false,
+    "candidate_scaling_coef": [
+      -0.6147034529560084,
+      0.027954781155890264
+    ]
+  },
+  "methodology": [
+    "All champion, matchup, player and scaling statistics read only preceding games; equal timestamps are read before any updates. Draft history warms up on all leagues from 2024; supervised early-gold fitting starts in 2025, matching the existing draft model.",
+    "Current-game realized roles, game duration, XP, CS, gold snapshots and result never enter draft predictors. Current duration/outcome only update scaling after its features have been read.",
+    "Ridge penalties and stage-2 logistic C are selected on May-July validation only. No validation or test games are used to fit either stage; test stage-1 predictions come strictly from pre-May training fits.",
+    "Stage-2 training predictions use expanding calendar folds after a six-month warm-up, fixed OOF ridge alpha=1000, and fold-specific standardization. The final stage-1 alpha is selected using validation. Horizon selection uses validation only.",
+    "The ratings comparator includes first-pick/side control. Blue orientation is fixed, so the intercept represents side. Both regression models and both win models use exactly the same held-out rows.",
+    "The in-game comparison refits the current pro-only time-varying logit and its extension on identical rows, with the existing C grid, validation rule, and nonnegative gold coefficients. No solo queue or snapshots are fitted.",
+    "CIs use 2000 paired cluster resamples (series for draft, games retaining all frames for in-game), fixed fitted models and seed 20261030. Frame log-loss is weighted by frames, not equally by game. CIs do not include model-refitting uncertainty.",
+    "Minute-bucket CIs are descriptive, unadjusted for multiple comparisons. Sparse late buckets condition on games still running. Duration-conditioned champion win rates are an observational proxy for scaling, confounded by teams, patch, game length and survivorship; they cannot establish a causal change in gold-lead conversion or a different gold slope."
+  ],
+  "defaults_changed": [],
+  "conclusion": "The evaluated draft features explain 4.3% of held-out gold variation at 10 minutes and 7.9% of held-out gold variation at 15 minutes. Neither horizon demonstrates improved R\u00b2 or MAE over ratings with a CI excluding zero. Predicted early gold does not demonstrate a reliable win-prediction improvement over ratings. The scaling extension does not demonstrate a reliable overall held-out improvement. Production defaults are unchanged. Bucket results and duration associations alone do not establish that scaling compositions convert a given lead differently."
+}

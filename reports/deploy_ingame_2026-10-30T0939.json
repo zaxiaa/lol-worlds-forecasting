@@ -1,0 +1,227 @@
+{
+  "comparison": {
+    "n": 8709,
+    "games": 279,
+    "metrics": {
+      "accuracy": {
+        "before": 0.7530141233207027,
+        "after": 0.7558847169594672,
+        "delta": 0.0028705936387644964,
+        "before_ci": [
+          0.7177568260512667,
+          0.7877697390554476
+        ],
+        "after_ci": [
+          0.7212069340625176,
+          0.790500589957034
+        ],
+        "delta_ci": [
+          -0.0012640318547638362,
+          0.007338253779810728
+        ]
+      },
+      "logloss": {
+        "before": 0.48324517305319786,
+        "after": 0.4798394789865774,
+        "delta": -0.003405694066620442,
+        "before_ci": [
+          0.4330665571497003,
+          0.5383875779728479
+        ],
+        "after_ci": [
+          0.43057274499602444,
+          0.5332930495110225
+        ],
+        "delta_ci": [
+          -0.006934774761402712,
+          0.00015116127096589444
+        ]
+      }
+    }
+  },
+  "early_cutoff": "2026-03-01",
+  "recent_cutoff": "2026-06-01",
+  "validation": [
+    "2026-06-01",
+    "2026-08-01 (exclusive)"
+  ],
+  "train": {
+    "2026-03-01": {
+      "rows": 83460,
+      "games": 2609,
+      "from": "2025-01-12 09:24:17",
+      "through": "2026-02-28 23:06:24"
+    },
+    "2026-06-01": {
+      "rows": 107470,
+      "games": 3367,
+      "from": "2025-01-12 09:24:17",
+      "through": "2026-05-31 21:55:09"
+    }
+  },
+  "settings": {
+    "variant": "both",
+    "C": 0.003,
+    "knots": [
+      0.0,
+      5.0,
+      10.0,
+      15.0,
+      20.0,
+      25.0,
+      30.0,
+      40.0,
+      60.0
+    ],
+    "features": [
+      "gold_diff",
+      "kill_diff",
+      "cs_diff",
+      "level_diff",
+      "tower_diff",
+      "dragon_diff",
+      "baron_diff",
+      "inhib_diff",
+      "soul_diff",
+      "elder_diff",
+      "baron_buff_diff",
+      "inhib_down_diff",
+      "prior_logit"
+    ],
+    "scaling": false,
+    "calibration": {
+      "intercept": 0.0,
+      "slope": 1.0
+    },
+    "gold_lower_bound": 0
+  },
+  "refit": true,
+  "recency_solo_queue": "Only games dated before each cutoff are eligible; no retrospective future solo queue.",
+  "deployment_training": {
+    "rows": 199381,
+    "games": 6832,
+    "from": "2025-01-12 09:24:17",
+    "through": "2026-10-30 05:37:39.763000"
+  },
+  "deployment_sources": {
+    "pro_frames": {
+      "rows": 135022,
+      "games": 4245,
+      "from": "2025-01-12 09:24:17",
+      "through": "2026-10-29 20:59:39"
+    },
+    "soloq": {
+      "rows": 64359,
+      "games": 2587,
+      "from": "2026-09-28 12:06:07.928000",
+      "through": "2026-10-30 05:37:39.763000"
+    }
+  },
+  "gold_monotonicity": {
+    "states": 138,
+    "gold_grid_points": 121,
+    "passed": true,
+    "knots": [
+      0.0,
+      5.0,
+      10.0,
+      15.0,
+      20.0,
+      25.0,
+      30.0,
+      40.0,
+      60.0
+    ],
+    "coef_per_1000_gold": [
+      0.12059598085367917,
+      0.25806245773773423,
+      0.27787852566244775,
+      0.36469251942628694,
+      0.31458993956238146,
+      0.2662074400662844,
+      0.27139915073051385,
+      0.1366860521876098,
+      0.09280848194686234
+    ],
+    "nonnegative_at_every_knot": true,
+    "bound_refit": false,
+    "unconstrained_gold": [
+      0.12059598085367917,
+      0.25806245773773423,
+      0.27787852566244775,
+      0.36469251942628694,
+      0.31458993956238146,
+      0.2662074400662844,
+      0.27139915073051385,
+      0.1366860521876098,
+      0.09280848194686234
+    ],
+    "negative_unconstrained_knots": [],
+    "explanation": "All unconstrained gold knot coefficients were nonnegative. Hat weights are nonnegative, so interpolation and constant endpoint extrapolation preserve monotonicity."
+  },
+  "load_predict": true,
+  "snapshot": "2026-10-30T0939",
+  "bootstrap": {
+    "draws": 2000,
+    "seed": 20261030,
+    "method": "paired whole-game percentile bootstrap; row-weighted metrics",
+    "confidence": 0.95
+  },
+  "protocol_sha256": {
+    "reports\\backtest_2026-10-29.json": "5b5170e2f449f850bbbb1d013bba6307fafb525ae4436f926e9c5bf3a2d282b2",
+    "reports\\backtest_2026-10-30.json": "f2268f27dd3043877b179e1d3be46011ba016f3771adb31afff66d5206186f7d",
+    "reports\\backtest_2026-10-30T0939.json": "82e695d7068ff62cf8eadf6f917a7bc0518d0785db67bbad651373a77811543d",
+    "reports\\backtest_bt_2026-10-29.json": "38555ca19de0d6b8ffb3b4e28fda3ccb39bd8ea7bcf47fa9b62d2c8d2ab102b1",
+    "reports\\draft_early.json": "754dc529550ccd54c7e5702d7cb91074a968fede3904451effc108cd6645e5b5",
+    "reports\\draft_early.md": "8ebf6ee307f432ded45c522eca96fc263aea46e1cdef3e0debb69882f3a5922f",
+    "reports\\draft_models_2026-10-29.json": "07ed7b4b9f2b05f7d70840f26d8c3a031427071ce9dda96d96aca65b9f687793",
+    "reports\\draft_models_2026-10-30.json": "bba7fff286f0cc342976271e5e70d702a3c7dddb59f4d15751d40ec41c222eb7",
+    "reports\\draft_models_2026-10-30T0939.json": "d63d27f7f2230424e97da5172f5a0c99d5090633ab7894c38e028d501e5fb203",
+    "reports\\ingame_2026-10-29.json": "3a46a649a7461c094cbe0a7eebd642c092c7ae25bcf362f7b32703633fb666be",
+    "reports\\ingame_2026-10-30.json": "27e79dca3e996470dce2c724fa7d16ce477c629b5c415794d9ab8c3ca218df6e",
+    "reports\\ingame_2026-10-30T0939.json": "dcb59287c0564f2471040088dfeb704e3608180cc89803c8a2651f2b12022086",
+    "reports\\ingame_curves_2026-10-29.json": "3848e35c3586edc6cbe1410139662c7f017f0f2385fcae46414f5f9157c8903b",
+    "reports\\ingame_curves_2026-10-30.json": "a9ca87164b10ee02df8cf96798625475e62450b60ce8e33dd95d62ce3ea32345",
+    "reports\\ingame_curves_2026-10-30T0939.json": "7f3cf4cab7f9fa53c67862db823917c16bac3622163ab47db0599164accc21f9",
+    "reports\\ingame_features.md": "c7df9aa4d2f1b4e16908c8d5047423d68e291a5ad35e0a66a1248fd5bbcc3bdc",
+    "reports\\pool_depth.md": "73b67979cc2cf22dd284dd9820e69816e2101bc3b3ce199575167d350bba8dd0",
+    "reports\\ratings_bt.md": "db113749710df61f13a008382900b3f62796566739309e2027035faae384f71e",
+    "reports\\ratings_mov.json": "a71f14d38175b71323a6bfc748e6f60676e9e89264cb7f9c708a2f25a028f28c",
+    "reports\\ratings_mov.md": "e4a4ebc1173da5bbdd381b4782191110b9d40133126c3a3a8433db9d8080a90a",
+    "reports\\region_styles.json": "6f0c289661c31ae863fbc37e15eacd55e56f9f306dfa78c1bfe566669c91754f",
+    "reports\\region_styles.md": "5ddaeb736124d54f022a3a3f7854f37c1d2aa431fa781d9cbdfb4dd2ab313545",
+    "reports\\roster_ratings.md": "e338272afe9c3ac853b1fa3396e9353986c9edf0eeb133e3b44b5f9ff9fe4fd9",
+    "reports\\small_wins.md": "34d4be4836cd7dd03ed69adb4349e523ae27d50372137c0b25efa3314a6d12b7",
+    "reports\\tournament_backtest.json": "8dd066e3bbbf3bb131065680bc068e4c5f0d12d4cd817a3b59ae0ca9fa5f3686",
+    "reports\\tournament_backtest.md": "a91d71099fc52e81f1aac3f9c6ad454079716d688ef078bcb626429892d6a1d4",
+    "reports\\tournament_events.json": "4fbb03c1a21e9dbe42051b49c995f16e72aa51b4e4dc2ee4a83df9aa671bb2dc",
+    "reports\\tournament_events.md": "804e719300d2a4d1cd0af92853ff4e1008958f29c33589e7b4c984d56698c5a2",
+    "reports\\tournament_scale.json": "799c600232153d27cf8e0d0b5af56216bdeb031bec9cb253e19de6ed4d868fc2",
+    "reports\\tournament_scale.md": "06a701d417c013065a25d72dd20045aa40f22ca26ac6ff3805e77eae427ee933",
+    "reports\\tournament_scale_events.json": "070ad39a0008b34d65128ba6a2108ebc9dd314a03ef5aec0716679a40b300949",
+    "reports\\tournament_scale_events.md": "b0800b9c36b8ab1f7dd433ae101c33dd74d25459100d8b3102d9b25d478c32bb",
+    "reports\\tuning_2026-10-29.csv": "99a9a9c4a50c83e556cfe5965fa82fd170c5525cfe98ba5960841b578f38ce57",
+    "reports\\tuning_2026-10-30.csv": "99a9a9c4a50c83e556cfe5965fa82fd170c5525cfe98ba5960841b578f38ce57",
+    "reports\\tuning_2026-10-30T0939.csv": "99a9a9c4a50c83e556cfe5965fa82fd170c5525cfe98ba5960841b578f38ce57",
+    "reports\\tuning_bt_2026-10-29.csv": "71281ff6e1bf1de09da7e098e1e2be3023fe1eba44889939e720e054936e9331",
+    "reports\\worlds2026_forecast_2026-10-29.csv": "cdfc591fa188acc9d0ca7bda3af457401d95a77fdf66017037003b85f9c81244",
+    "reports\\worlds2026_forecast_2026-10-29.md": "041e2cf97db2d5140c95d73243d95df5cb317c57eca142627283e27f7c03f4ba",
+    "reports\\worlds2026_forecast_2026-10-30.csv": "ae42e49b0d3aa359e952522067d5426da2bb6e8ae3b298a35f62e92c29fa35a4",
+    "reports\\worlds2026_forecast_2026-10-30.md": "e8919667a8467ac83540e12bdfe843766e084e4fbbd85675d9a9ecee9aba2568",
+    "reports\\worlds2026_forecast_2026-10-30T0939.csv": "ae42e49b0d3aa359e952522067d5426da2bb6e8ae3b298a35f62e92c29fa35a4",
+    "reports\\worlds2026_forecast_2026-10-30T0939.md": "b746d35ed0f693db6eef4ceca28d639b38c27352647f45a59d39ed1c3dba89e3",
+    "reports\\worlds2026_forecast_bt_2026-10-29.csv": "f38b61cf3ac4385998a52b757c2f532145d98a1e638bbb32cabb4fbb59c23ecd",
+    "reports\\worlds2026_forecast_bt_2026-10-29.md": "61cb5600f8617fe71b9ba21808cb7f214ec92bc34da8c232bb5adcf823574239",
+    "reports\\models\\ingame_wp.json": "88a4e51e55546a04969586963561dfe43ea05c1c856fe2dfa92e494c1ae70616",
+    "reports\\models\\ingame_wp_both.json": "88a4e51e55546a04969586963561dfe43ea05c1c856fe2dfa92e494c1ae70616",
+    "reports\\models\\ingame_wp_pro.json": "ef3b23c0acb09cfa6815fe04d46c0f05a3e57cd51f8e6842a8a53ae4debf09c8",
+    "reports\\models\\ingame_wp_v0.lgb": "45fe43eb4b5de4d33fbf5d9bf07b79c498106b55221a93f2fc8b246935d4ce3f",
+    "data\\models\\draft_context.json": "4f316e0c78ff9bc31af73626234058c0ea075c40ee94afe1646c73cfbc3205fa",
+    "data\\models\\draft_pick.json": "5a8b030381d401a3360114eab4f21ade29adb2f3eab58cfa69b663cf37db40b6",
+    "data\\models\\draft_pick.lgb": "31f4ef68d5485e2d188a10cd30cdfadeadfb5ca7615f0ed7974ad77692b588b3",
+    "data\\models\\draft_store.pkl": "14e6234320b0d7c7509c99f7947f1683865368e792403a28ee8e0ca482ceaa69",
+    "data\\models\\draft_value.pkl": "4507269254abb04f17a9406acfe7b62af7380462fffbf501dbb2ebacb5948f3c",
+    "data\\models\\ingame_wp.lgb": "7e7f571024614ab8a1d7b7260f686b7aa4d85136733f1e4248ff1123494566c5"
+  },
+  "held_out_numbers_unchanged": true
+}

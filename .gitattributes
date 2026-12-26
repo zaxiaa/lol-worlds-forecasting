@@ -1,0 +1,5 @@
+# keep LF in the repo and the working tree (silences CRLF warnings on Windows)
+* text=auto eol=lf
+*.lgb binary
+*.parquet binary
+*.png binary

@@ -1,0 +1,19 @@
+{
+  "frozen_at_utc": "2026-10-31T10:29:34Z",
+  "status": "Frozen before fitting candidates or computing new pooled results",
+  "snapshot": "2026-10-31",
+  "test_years": [2020, 2021, 2022, 2023, 2024, 2025, 2026],
+  "baseline": "Exactly backtest_rolling RegionElo: 36-point BASE_GRID, two prior calendar years of international games for logistic calibration and extra_sd in [0,50,100,150,200,250,300]. Refit base only; unrelated variants excluded.",
+  "candidates": {
+    "series_slope": "Multiply the baseline series logit by a nonnegative slope fitted on all prior international Bo3/Bo5 series since 2014; penalize (slope-1)^2 * lambda/2, lambda in [4,16,64]. Select lambda by fitting before Y-1 and scoring Y-1, then refit all prior series. No series intercept, to preserve team-swap symmetry. Games unchanged.",
+    "extra_sd": "Extend the constant series Gaussian rating noise grid to [0,50,100,150,200,250,300,350,400,450,500,550,600], choosing minimum log-loss on the same two prior years as baseline. Games unchanged. This tests larger noise; duration/roster dependence is not searched.",
+    "league_shrink": "Multiply only the pre-game league-rating difference by q in [0,0.25,0.5,0.75,1], with frozen baseline game calibration. Choose q on cross-league games in Y-2..Y-1, then select baseline extra_sd grid on prior series with that q. Rating updates unchanged.",
+    "recency": "Exponentially weight game logistic calibration in Y-2..Y-1; half-life in [180,365,730,infinity] days. Select half-life by fitting on Y-2 and scoring Y-1, then refit both years; weights normalized to mean 1, C=1e6 as baseline. Select baseline extra_sd grid with the new calibration on prior series. Infinity explicitly uses the original fitter."
+  },
+  "combinations": [],
+  "selection": "Hyperparameters and every fitted coefficient use physically filtered date < January 1 of test year. Inner holdouts end before the outer test year. Earlier outer test years may train later folds. Fallback to identity for an insufficient two-class inner history.",
+  "adoption": "Adopt only if pooled international-series mean baseline-minus-candidate log-loss is positive with paired bootstrap percentile 95% CI strictly above zero; pooled cross-league game gain CI is not wholly negative; and pooled series gain is strictly positive after leaving out each test year. If several qualify, choose the largest pooled series gain (listed order breaks ties). Otherwise leave production defaults byte-identical.",
+  "bootstrap": "10000 paired draws, seed 20261031. Resample whole series for series losses and game-loss clusters (all games of a series stay together), stratified by test year. Diagnostic calibration intercept/slope 95% intervals use 2000 paired cluster draws. Report unadjusted 95% and Bonferroni 98.75% series gain sensitivity; four comparisons and no refitting within bootstrap.",
+  "diagnostics": "Report log-loss, calibration intercept/slope and five equal-width directional and favourite reliability bins per year and pooled for baseline and all four candidates. Held-out calibration diagnostics are never fed back into fits. Assess slope uncertainty in the original 80 market-covered series if offline observations exist; otherwise explicitly report the missing coverage and separately bootstrap the available held-out series, without claiming to reproduce 80 observations.",
+  "limitations": "Retrospective snapshot, partial 2026, bootstrap conditional on fitted models; repeated teams/events may remain dependent across series. Larger constant noise is the only candidate-2 form tested. No raw odds or network required."
+}
